@@ -1,12 +1,16 @@
 import "./Pizza.css";
+import type { PizzaType } from "../Menu/Menu.tsx";
 
-function Pizza() {
-    return (
-        <>
-            <img src="pizzas/margherita.jpg" alt="Pizza Margherita"/>
-            <h1>Pizza Margherita</h1>
-            <p>Tomato and mozzarella</p>
-        </>
-    );
+function Pizza(pizzaDesc: PizzaType) {
+  console.log(pizzaDesc.pizzaDesc.photoName);
+  return (
+    <>
+      <img src={pizzaDesc.pizzaDesc.photoName} alt={pizzaDesc.pizzaDesc.name} />
+      <h1>{pizzaDesc.pizzaDesc.name}</h1>
+      <p>{pizzaDesc.pizzaDesc.ingredients}</p>
+      <p>{pizzaDesc.pizzaDesc.price}</p>
+      <p>{pizzaDesc.pizzaDesc.soldOut ? "Available" : "Sold Out"}</p>
+    </>
+  );
 }
 export default Pizza;
